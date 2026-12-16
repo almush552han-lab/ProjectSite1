@@ -7,6 +7,7 @@
 
 plugins {
     // Apply the application plugin to add support for building a CLI application in Java.
+    id 'java'
     id 'application'
 }
 
@@ -17,7 +18,10 @@ repositories {
 
 dependencies {
     // Use JUnit Jupiter for testing.
-    testImplementation libs.junit.jupiter
+    testImplementation(
+        "com.codeborne:selenide:7.19.3",
+        "org.junit.jupiter:junit-jupiter:5.10.0"
+    )
 
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 
@@ -37,7 +41,7 @@ application {
     mainClass = 'projectsite.App'
 }
 
-tasks.named('test') {
+test {
     // Use JUnit Platform for unit tests.
     useJUnitPlatform()
 }
